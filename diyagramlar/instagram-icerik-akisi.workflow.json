@@ -1,0 +1,257 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "@arthistorytalkss içerik üretim akışı",
+    "locale": "tr",
+    "quality_profile": "showcase",
+    "output": "instagram-icerik-akisi.html",
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Dış kaynak / kitle"
+        },
+        "backend": {
+          "label": "İçerik kararı"
+        },
+        "frontend": {
+          "label": "Tasarım"
+        },
+        "security": {
+          "label": "Kontrol"
+        },
+        "database": {
+          "label": "Dosya deposu"
+        },
+        "cloud": {
+          "label": "Yayın aracı"
+        }
+      }
+    },
+    "feedback_links": false,
+    "translations": {
+      "page.title": "{title}",
+      "diagram.description.workflow": "Archify ile üretilmiş iş akışı diyagramı.",
+      "legend.title": "Renkler",
+      "viewer.theme.dark": "Koyu",
+      "viewer.theme.light": "Açık",
+      "viewer.preset.classic": "Klasik",
+      "viewer.preset.classic.short": "Klasik",
+      "viewer.motion.live": "Canlı",
+      "viewer.motion.still": "Sabit",
+      "viewer.present.present": "Sunum",
+      "viewer.export.button": "Dışa aktar",
+      "viewer.export.menu": "Dışa aktar",
+      "viewer.nav.route.short": "ROTA",
+      "viewer.nav.lens.short": "MERCEK",
+      "viewer.edit.button": "Düzenle",
+      "viewer.outline.title": "Adım listesi"
+    }
+  },
+  "lanes": [
+    {
+      "id": "idea",
+      "label": "Fikir ve kaynak"
+    },
+    {
+      "id": "design",
+      "label": "Tasarım"
+    },
+    {
+      "id": "publish",
+      "label": "Yayın"
+    },
+    {
+      "id": "fix",
+      "label": "Düzeltme",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "artwork",
+    "format",
+    "reels",
+    "check",
+    "repo",
+    "metricool",
+    "instagram"
+  ],
+  "nodes": [
+    {
+      "id": "artwork",
+      "lane": "idea",
+      "type": "external",
+      "icon": "search",
+      "label": "Eser seç",
+      "sublabel": "The Met, CC0 görsel",
+      "col": 0
+    },
+    {
+      "id": "format",
+      "lane": "idea",
+      "type": "backend",
+      "icon": "decision",
+      "label": "Biçimi belirle",
+      "sublabel": "fikir + soru",
+      "col": 1
+    },
+    {
+      "id": "reels",
+      "lane": "design",
+      "type": "frontend",
+      "icon": "active",
+      "label": "Reels hazırla",
+      "sublabel": "1080×1920, 26–30 sn",
+      "col": 1
+    },
+    {
+      "id": "poster",
+      "lane": "design",
+      "type": "frontend",
+      "icon": "edit",
+      "label": "Poster hazırla",
+      "sublabel": "1080×1350, başlık + künye",
+      "col": 2
+    },
+    {
+      "id": "check",
+      "lane": "design",
+      "type": "security",
+      "icon": "eye",
+      "label": "Son kontrol",
+      "sublabel": "künye, yazım (varsayım)",
+      "col": 3
+    },
+    {
+      "id": "repo",
+      "lane": "publish",
+      "type": "database",
+      "icon": "bucket",
+      "label": "GitHub deposu",
+      "sublabel": "mp4 ve jpg dosyaları",
+      "col": 3
+    },
+    {
+      "id": "metricool",
+      "lane": "publish",
+      "type": "cloud",
+      "icon": "calendar",
+      "label": "Metricool planı",
+      "sublabel": "metin, etiket, saat",
+      "col": 4
+    },
+    {
+      "id": "instagram",
+      "lane": "publish",
+      "type": "external",
+      "icon": "mobile",
+      "label": "Instagram",
+      "sublabel": "otomatik yayın",
+      "col": 5
+    },
+    {
+      "id": "revise",
+      "lane": "fix",
+      "type": "security",
+      "icon": "sync",
+      "label": "Düzelt",
+      "sublabel": "dosyayı yenile (varsayım)",
+      "col": 3
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "artwork",
+      "to": "format",
+      "label": "eser hazır",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "format",
+      "to": "reels",
+      "label": "video",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "format",
+      "to": "poster",
+      "label": "tek görsel",
+      "role": "branch"
+    },
+    {
+      "id": "e4",
+      "from": "reels",
+      "to": "check",
+      "label": "mp4",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e5",
+      "from": "poster",
+      "to": "check",
+      "label": "jpg"
+    },
+    {
+      "id": "e6",
+      "from": "check",
+      "to": "repo",
+      "label": "onay",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e7",
+      "from": "repo",
+      "to": "metricool",
+      "label": "medyayı ekle",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e8",
+      "from": "metricool",
+      "to": "instagram",
+      "label": "saati gelince",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e9",
+      "from": "check",
+      "to": "revise",
+      "label": "hata var",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "e10",
+      "from": "revise",
+      "to": "check",
+      "label": "yeniden bak",
+      "variant": "dashed",
+      "role": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Reels kalıpları",
+      "items": [
+        "Kurgu diyalog: Falcı",
+        "Dönem tahmini: Su Testili Genç Kadın",
+        "Detay avı: Manuel Osorio"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Nereden çıkarıldı?",
+      "items": [
+        "Depo dosyaları ve Metricool planından",
+        "“Varsayım” yazan adımlar kayıtlarda görünmüyor"
+      ]
+    }
+  ]
+}
